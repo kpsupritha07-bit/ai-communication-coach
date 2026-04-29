@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voice Communication Corrector</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #1e40af;
+        }
+
+        button {
+            font-size: 18px;
+            padding: 12px 25px;
+            background: #1e40af;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #output {
+            margin-top: 25px;
+            background: #eef2ff;
+            padding: 15px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎤 Voice Communication Corrector</h1>
+    <p>Click Speak → Talk → AI will correct and speak back</p>
+
+    <button onclick="startVoice()">🎤 Speak</button>
+
+    <div id="output"></div>
+
+    <script>
+        function startVoice() {
+            if (!('webkitSpeechRecognition' in window)) {
+                alert("Please use Google Chrome or Microsoft Edge");
+                return;
+            }
+
+            var recognition = new webkitSpeechRecognition();
+            recognition.lang = "en-US";
+            recognition.start();
+
+            recognition.onresult = function(event) {
+                var spokenText = event.results[0][0].transcript;
+                correctAndSpeak(spokenText);
+            };
+        }
+
+        function correctAndSpeak(text) {
+            var corrected = text
+                .replace("i", "I")
+                .replace("not understand", "do not understand")
+                .replace("explain me", "please explain it to me");
+
+            document.getElementById("output").innerText =
+                "Corrected Sentence:\n" + corrected;
+
+            // 🔊 AI SPEAKS OUTPUT
+            var speech = new SpeechSynthesisUtterance(corrected);
+            speech.lang = "en-US";
+            window.speechSynthesis.speak(speech);
+        }
+    </script>
+
+</body>
+</html>
